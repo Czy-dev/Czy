@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Sheet</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="A simple, elegant daily record sheet to track your allowance and spending dynamically.">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Record Sheet</h1>
+            <p>Track your daily allowance and spending</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Remaining Allowance</div>
+                <div id="balance" class="stat-value neutral">₱0.00</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Total Allowance</div>
+                <div id="total-income" class="stat-value neutral">₱0.00</div>
+            </div>
+            <div class="glass-panel stat-card">
+                <div class="stat-title">Total Spent</div>
+                <div id="total-expense" class="stat-value danger">₱0.00</div>
+            </div>
+        </div>
+
+        <div class="glass-panel input-section">
+            <div class="input-form">
+                <div class="form-group">
+                    <label for="amount">Amount (₱)</label>
+                    <input type="number" id="amount" class="form-control" placeholder="e.g. 20">
+                </div>
+                <div class="form-group">
+                    <label for="description">Category / Description</label>
+                    <input type="text" id="description" class="form-control" placeholder="e.g. food, AI/tools, savings">
+                </div>
+                <button class="btn btn-income" id="btn-add-income">+ Add Allowance</button>
+                <button class="btn btn-expense" id="btn-add-expense">- Add Expense</button>
+            </div>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom: 2rem;">
+            <div class="glass-panel history-section" style="grid-column: span 2;">
+                <h2>
+                    Recent History
+                    <button class="clear-btn" id="btn-clear" style="display: none;">Clear All</button>
+                </h2>
+                <div id="empty-state" style="color: var(--text-secondary); text-align: center; padding: 2rem 0;">
+                    No transactions yet. Add some above!
+                </div>
+                <ul class="transaction-list" id="transaction-list"></ul>
+            </div>
+
+            <div class="glass-panel category-breakdown" id="category-panel" style="display: none;">
+                <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Top Spending</h2>
+                <div class="category-list" id="category-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
